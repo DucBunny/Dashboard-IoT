@@ -7,7 +7,7 @@ export const MQTT_CONFIG = {
     connectTimeout: 30 * 1000,
   },
   topics: {
-    telemetry: import.meta.env.TOPIC_PUB,
-    control: import.meta.env.TOPIC_SUB,
+    telemetry: import.meta.env.VITE_TOPIC_PUB,
+    control: import.meta.env.VITE_TOPIC_SUB,
   },
 }
