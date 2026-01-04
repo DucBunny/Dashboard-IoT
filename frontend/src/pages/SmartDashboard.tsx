@@ -16,7 +16,7 @@ const initialLights = [
     id: 1,
     plugId: 'plug_1',
     name: 'Đèn 1',
-    isOn: true,
+    isOn: false,
     color: 'bg-yellow-400',
   },
   {
@@ -30,7 +30,7 @@ const initialLights = [
     id: 3,
     plugId: 'plug_3',
     name: 'Đèn 3',
-    isOn: true,
+    isOn: false,
     color: 'bg-orange-400',
   },
   {
@@ -80,6 +80,16 @@ export const SmartDashboard = () => {
               humidity: payload.data.humi,
               light: payload.data.lux,
             })
+          }
+
+          if (payload.type === 'control' && payload.data) {
+            setLights((prev) =>
+              prev.map((light) =>
+                light.plugId === payload.data.plug
+                  ? { ...light, isOn: payload.data.status === 'on' }
+                  : light,
+              ),
+            )
           }
         } catch (error) {
           console.error('Error parsing MQTT JSON:', error)
